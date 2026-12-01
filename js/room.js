@@ -1,5 +1,7 @@
 /* =====================================================================
- *  Typing Survival — co-op rooms (2–6 players), peer to peer with PeerJS.
+ *  Typing Survival — co-op rooms (2–6 players), peer to peer (WebRTC).
+ *  window.Peer comes from lib/fynet.js: rooms are matched through our own Apps Script
+ *  (apps-script/Signal.gs), because the school network blocks the PeerJS cloud service.
  *  The host's browser runs the game; guests send keys and get snapshots.
  *    guest → host : hello {name} · k {ch} · i {name} · p (heartbeat) · bye
  *    host → guest : lobby {players, settings, you} · no {why} · start
@@ -163,11 +165,11 @@
     shutdown();
     const name = myName();
     R.role = "guest"; R.code = code;
-    msg("連線中…");
+    msg("連線中…（大約要 5–10 秒）");
     const peer = R.peer = new Peer(peerOptions());
     const fail = (text) => { if (R.peer !== peer) return; shutdown(); render(); msg(text, true); };
-    R.joinTimer = setTimeout(() => { if (!R.me) fail("連不上房間 " + code + "。請檢查房號，或請房主重新建立房間。"); }, 15000);
-    peer.on("error", (err) => { if (!R.me) fail(err.type === "peer-unavailable" ? "找不到房間 " + code + "，請檢查房號。" : "連線失敗，請檢查網路後再試。"); });
+    R.joinTimer = setTimeout(() => { if (!R.me) fail("連不上房間 " + code + "。請檢查房號，或請房主重新建立房間。"); }, 45000);                                                  // matching goes through our server: allow time
+    peer.on("error", (err) => { if (!R.me) fail(err.type === "peer-unavailable" ? "找不到房間 " + code + "，請檢查房號。" : err.type === "webrtc" ? "找到房間了，但你的電腦連不到房主的電腦（可能是網路擋了）。請再試一次，或告訴老師。" : "連線失敗，請檢查網路後再試。"); });
     peer.on("open", () => {
       const conn = R.host = peer.connect(PREFIX + code, { reliable: true, serialization: "json" });
       conn.on("open", () => sendTo(conn, { t: "hello", name, look: myLook() }));

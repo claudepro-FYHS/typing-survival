@@ -21,7 +21,8 @@ async function until(fn, what, ms) {
   const app = express();
   app.use(express.text({ type: "*/*" }));
   app.post("/api", (q, r) => r.type("json").send(ctx.doPost({ postData: { contents: q.body } }).content));
-  app.get("/config.js", (q, r) => r.type("js").send(`window.TS_CONFIG={APPS_SCRIPT_URL:"",PEER_SERVER:{host:"127.0.0.1",port:${PEER},path:"/peer",secure:false}};window.APP_VERSION="test";`));
+  app.post("/sig", express.text({ type: "*/*" }), (q, r) => r.type("json").send(require("./sigmock")(q.body)));
+  app.get("/config.js", (q, r) => r.type("js").send(`window.TS_CONFIG={APPS_SCRIPT_URL:"",SIGNAL_URL:${process.env.TSV_PUBLIC ? '""' : `"http://127.0.0.1:${WEB}/sig"`},PEER_SERVER:{host:"127.0.0.1",port:${PEER},path:"/peer",secure:false}};window.APP_VERSION="test";`));
   app.use(express.static(ROOT));
   const web = app.listen(WEB, "127.0.0.1");
   const papp = express(), pserver = papp.listen(PEER, "127.0.0.1");

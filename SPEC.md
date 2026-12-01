@@ -111,6 +111,7 @@
 - [ ] GitHub Pages 還沒開（要 claudepro-FYHS 本人在 Settings → Pages 選 main）。網址會是 https://claudepro-fyhs.github.io/typing-survival/
 - [ ] 第 1 期 b（實測）：上線後用真實 Google 登入測一次登入、填班級、交成績、排行榜
 - [x] 第 2 期：多人連線 2–6 人（PeerJS，房號 5 碼）。血量制、倒地救援、有人離開、回房間再玩。3 個瀏覽器的自動測試通過（本機配對伺服器、PeerJS 公用服務、單檔 file:// 三種都過）
+- [x] v0.5.2：學校網路擋了 PeerJS 公用配對服務（0.peerjs.com 的 WebSocket），三款遊戲改用自己的 Apps Script 配對（apps-script/Signal.gs，一個部署三款共用，只存快取 10 分鐘），配好後照舊點對點直連。加入房間約 5–10 秒。
 - [ ] 第 2 期待辦：真人在學校網路試玩；6 人同場只測過規則（機器人），沒測過 6 個瀏覽器；房主切到別的分頁時遊戲會變慢（瀏覽器限制）
 - [ ] 第 1 期 c：手機鍵盤與直向排版
 - [x] 學生實際試玩過：登入、填班級、排行榜、多人連線都能用（Edwin 回報）
